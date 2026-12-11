@@ -7,39 +7,12 @@
 	};
 </script>
 
-<div class="top">
-	<button class="back-button" on:click={handleBack}>
+<div class="mt-[90px]">
+	<button
+		class="ml-[50px] mt-0 border-0 bg-transparent text-black hover:rounded-full hover:bg-[rgba(107,110,167,0.1)] max-[1020px]:ml-0 max-[1020px]:mb-[30px]"
+		on:click={handleBack}
+	>
 		<ArrowLeftIcon />
 	</button>
 	<Checkout />
 </div>
-
-<style>
-	@import '../../../scss/global.scss';
-	@import '../../../scss/utils.scss';
-
-	.top {
-		margin-top: 90px;
-	}
-
-	.back-button {
-		background: transparent;
-		border: none;
-		color: black;
-		cursor: pointer;
-		margin-left: 50px;
-	}
-
-	.back-button:hover {
-		background-color: rgba(107, 110, 167, 0.1);
-		border-radius: 50%;
-	}
-
-	@media (max-width: 1020px) {
-		.back-button {
-			left: 0;
-			margin-left: 0;
-			margin-bottom: 30px;
-		}
-	}
-</style>

@@ -31,37 +31,44 @@
 		},
 		{
 			title: 'Pseudocode LLM Project',
-			description: 'A LLM pipeline to mimic reasoning models with non-reasoning models. Red Light, Blue Light: A recreation of the mini-game from Squid Games with computer vision and player tracking.',
+			description:
+				'A LLM pipeline to mimic reasoning models with non-reasoning models. Red Light, Blue Light: A recreation of the mini-game from Squid Games with computer vision and player tracking.',
 			icon: MessageCircleIcon,
 			repositoryLink: 'https://github.com/calpoly-csai/RedLight-BlueLight'
 		},
-				{
+		{
 			title: 'MealPrepAI',
-			description: 'An AI assistant to make the most out of your fridge and optimize your meal prep.',
+			description:
+				'An AI assistant to make the most out of your fridge and optimize your meal prep.',
 			icon: MessageCircleIcon,
 			repositoryLink: 'https://github.com/calpoly-csai/MealPrepAI'
 		},
-				{
+		{
 			title: 'NoteVision',
 			description: 'An AI platform to get the most out of your notes.',
 			icon: MessageCircleIcon,
 			repositoryLink: 'https://github.com/calpoly-csai/NoteVision'
-		},
+		}
 	];
 </script>
 
-<section class="Projects" id="projects">
-	<h2>Projects</h2>
+<section
+	class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-background-light px-[50px] py-[100px] max-[735px]:px-[25px] max-[735px]:py-[75px] [@media(min-height:1400px)]:[min-height:auto]"
+	id="projects"
+>
+	<h2 class="mb-[60px] text-center max-[735px]:mb-[40px] max-[735px]:text-left">Projects</h2>
 	<img
-		class="chart-backdrop"
+		class="absolute bottom-0 left-0 w-full"
 		src="/images/chart-backdrop.svg"
 		aria-hidden="true"
 		alt="chart-backdrop"
 	/>
-	<div class="dots">
+	<div class="absolute bottom-0 right-0 p-5">
 		<DotGrid rows={4} columns={15} color="white" />
 	</div>
-	<ul class="cards">
+	<ul
+		class="flex h-min list-none flex-wrap items-stretch justify-center self-center m-0 p-0 max-[735px]:flex-col max-[735px]:items-center"
+	>
 		{#each cards as card}
 			<Card {...card}>
 				<svelte:component this={card.icon} slot="icon" />
@@ -69,51 +76,3 @@
 		{/each}
 	</ul>
 </section>
-
-<style lang="scss">
-	@import '../../../scss/utils';
-	.Projects {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-	}
-
-	h2 {
-		text-align: center;
-		margin-bottom: 60px;
-		@include viewport(small) {
-			margin-bottom: 40px;
-		}
-	}
-	.chart-backdrop {
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		width: 100%;
-	}
-
-	.dots {
-		position: absolute;
-		bottom: 0;
-		right: 0;
-		padding: 20px;
-	}
-
-	.cards {
-		align-self: center;
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		height: min-content;
-		display: flex;
-		align-items: stretch;
-		justify-content: center;
-		flex-wrap: wrap;
-
-		@include viewport(small) {
-			align-items: center;
-			flex-direction: column;
-		}
-	}
-</style>

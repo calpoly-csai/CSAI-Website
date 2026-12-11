@@ -12,19 +12,21 @@
 	$: items = $cartItems;
 </script>
 
-<div class="container">
-	<div class="top-section">
+<div class="flex h-full flex-grow origin-top-left scale-[0.9] flex-col">
+	<div>
 		<h3>YOUR CART</h3>
-		<div class="titles">
-			<h5>PRODUCT</h5>
-			<h5>TOTAL</h5>
+		<div class="mx-6 flex flex-row justify-between">
+			<h5 class="mb-0 font-light">PRODUCT</h5>
+			<h5 class="mb-0 font-light">TOTAL</h5>
 		</div>
-		<div class="divider" />
+		<div class="my-[15px] h-px w-full bg-[#ccc]" />
 	</div>
-	<div class="cart-items">
+	<div
+		class="flex-grow overflow-y-auto pr-[10px] [&_.total-price]:ml-[180px] min-[200px]:max-[429px]:[&_.total-price]:ml-[70px] min-[430px]:[&_.total-price]:ml-[140px]"
+	>
 		{#if items.length > 0}
 			{#each items as item (item.id + '-' + item.size)}
-				<div class="item">
+				<div class="mb-[30px]">
 					<CartItem {item} {increaseQuantity} {decreaseQuantity} {removeFromCart} readOnly={true} />
 				</div>
 			{/each}
@@ -33,60 +35,3 @@
 		{/if}
 	</div>
 </div>
-
-<style>
-	/* cart heading */
-	.titles {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		margin: 0px 24px;
-	}
-
-	.top-section .divider {
-		width: 100%;
-		height: 1px;
-		margin: 15px 0px;
-		background-color: #ccc;
-	}
-	/* product + total heading */
-	h5 {
-		font-weight: 300;
-		margin-bottom: 0px;
-	}
-
-	/* general structure */
-	.container {
-		flex-grow: 1;
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		transform: scale(0.9);
-		transform-origin: top left;
-	}
-	/* items */
-	.cart-items {
-		flex-grow: 1;
-		overflow-y: auto;
-		padding-right: 10px;
-	}
-	.item {
-		margin-bottom: 30px;
-	}
-
-	.cart-items :global(.product-info .total-price) {
-		margin-left: 180px;
-	}
-	/* smaller phones */
-	@media only screen and (min-width: 200px) and (max-width: 430px) {
-		.cart-items :global(.product-info .total-price) {
-			margin-left: 70px;
-		}
-	}
-	/* reg phones  + ipads */
-	@media (min-width: 430px) {
-		.cart-items :global(.product-info .total-price) {
-			margin-left: 140px;
-		}
-	}
-</style>

@@ -15,7 +15,7 @@
 			method: 'POST',
 			// mode: 'no-cors',
 			headers: {
-				'Authorization': apikey,
+				Authorization: apikey,
 				'Content-Type': 'application/json',
 				Accept: 'application/json'
 			},
@@ -27,7 +27,15 @@
 {#key sendCount}
 	<form
 		on:submit|preventDefault={onSubmit}
-		class={formType}
+		class={`${formType} grid h-auto w-full grid-cols-2 grid-rows-[repeat(4,auto)] gap-x-5 gap-y-[15px] rounded-lg bg-white p-[30px] text-left text-text-dark [grid-template-areas:'title_title'_'name_reason'_'email_reason'_'lastname_reason'_'submit_submit'] max-[735px]:grid-cols-1 max-[735px]:grid-rows-[repeat(5,auto)] max-[735px]:[grid-template-areas:'title'_'name'_'email'_'reason'_'submit'] ${
+			formType === 'speaker'
+				? "grid-rows-[repeat(5,auto)] [grid-template-areas:'title_title'_'name_reason'_'email_reason'_'topic_reason'_'submit_submit'] max-[735px]:grid-rows-[repeat(6,auto)] max-[735px]:[grid-template-areas:'title'_'name'_'email'_'topic'_'reason'_'submit']"
+				: ''
+		} ${
+			formType === 'member'
+				? "grid-rows-[repeat(5,auto)] [grid-template-areas:'title_title'_'name_reason'_'lastname_reason'_'email_reason'_'topic_reason'_'submit_submit'] max-[735px]:grid-rows-[repeat(6,auto)] max-[735px]:[grid-template-areas:'title'_'name'_'lastname'_'email'_'topic'_'reason'_'submit']"
+				: ''
+		}`}
 		name={`${formType}-onboarding`}
 		method="post"
 		in:fly={{ y: 15, duration: 700, delay: 400 }}
@@ -50,12 +58,12 @@
 				<TextField name="email" label="Email" autocomplete="email" type="email" required />
 			</div>
 
-			<div class="reason">
-				<span style="margin-left:5px">Area of Interest</span>
-				<textarea name="reason" />
+			<div class="flex h-full w-full flex-col [grid-area:reason]">
+				<span class="mb-[5px]" style="margin-left:5px">Area of Interest</span>
+				<textarea class="block h-full w-full resize-none" name="reason" />
 			</div>
 			<div style="grid-area: submit">
-				<input type="submit" value="Say Hi 👋" />
+				<input class="mx-auto" type="submit" value="Say Hi 👋" />
 			</div>
 		{:else if formType == 'partner'}
 			<div style="grid-area: title">
@@ -68,12 +76,12 @@
 				<TextField name="email" label="Email" type="email" autocomplete="email" required />
 			</div>
 
-			<div class="reason">
-				<span style="margin-left:5px">Message</span>
-				<textarea name="reason" required />
+			<div class="flex h-full w-full flex-col [grid-area:reason]">
+				<span class="mb-[5px]" style="margin-left:5px">Message</span>
+				<textarea class="block h-full w-full resize-none" name="reason" required />
 			</div>
 			<div style="grid-area: submit">
-				<input type="submit" value="Propose Project 🧠" />
+				<input class="mx-auto" type="submit" value="Propose Project 🧠" />
 			</div>
 		{:else}
 			<div style="grid-area: title">
@@ -90,103 +98,13 @@
 				<TextField name="topic" label="Topic" type="text" required />
 			</div>
 
-			<div class="reason">
-				<span style="margin-left:5px">Description</span>
-				<textarea name="description" required />
+			<div class="flex h-full w-full flex-col [grid-area:reason]">
+				<span class="mb-[5px]" style="margin-left:5px">Description</span>
+				<textarea class="block h-full w-full resize-none" name="description" required />
 			</div>
 			<div style="grid-area: submit">
-				<input type="submit" value="Pitch Workshop 🔨" />
+				<input class="mx-auto" type="submit" value="Pitch Workshop 🔨" />
 			</div>
 		{/if}
 	</form>
 {/key}
-
-<style lang="scss">
-	@import '../../../scss/utils.scss';
-	form {
-		display: grid;
-		gap: 15px 20px;
-		width: 100%;
-		height: auto;
-		background-color: white;
-		border-radius: 8px;
-		padding: 30px;
-		color: var(--color-text-dark);
-		text-align: left;
-		grid-template-rows: repeat(4, auto);
-		grid-template-columns: 1fr 1fr;
-		grid-template-areas: 
-			'title title' 
-			'name reason' 
-			'email reason' 
-			'lastname reason'  
-			'submit submit' ;
-
-		@include viewport(small) {
-			grid-template-rows: repeat(5, auto);
-
-			grid-template-columns: 1fr;
-			grid-template-areas: 'title ' 'name' 'email' 'reason' 'submit';
-		}
-
-		&.speaker {
-			grid-template-rows: repeat(5, auto);
-			grid-template-areas: 'title title' 'name reason' 'email reason' 'topic reason' 'submit submit';
-
-			@include viewport(small) {
-				grid-template-rows: repeat(6, auto);
-				grid-template-columns: 1fr;
-				grid-template-areas: 'title ' 'name' 'email' 'topic' 'reason' 'submit';
-			}
-		}
-
-		&.member {
-			grid-template-rows: repeat(5, auto);
-			grid-template-areas: 
-				'title title' 
-				'name reason'
-				'lastname reason' 
-				'email reason' 
-				'topic reason' 
-				'submit submit';
-				
-				@include viewport(small) {
-				grid-template-rows: repeat(6, auto);
-				grid-template-columns: 1fr;
-				grid-template-areas: 'title ' 'name' 'lastname' 'email' 'topic' 'reason' 'submit';
-			}
-		}
-	}
-
-	h3 {
-		color: var(--color-text-dark);
-		text-align: left;
-	}
-
-	input {
-		display: block;
-	}
-
-	input[type='submit'] {
-		margin: auto;
-	}
-
-	.reason {
-		grid-area: reason;
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		height: 100%;
-
-		span {
-			margin-bottom: 5px;
-		}
-
-		textarea {
-			resize: none;
-			display: block;
-			width: 100%;
-			height: 100%;
-		}
-	}
-</style>

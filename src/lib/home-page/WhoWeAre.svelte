@@ -9,67 +9,31 @@
 	`;
 </script>
 
-<section class="WhoWeAre" id="who-we-are">
-	<div class="top-dots">
+<section
+	class="relative min-h-screen w-full overflow-x-hidden bg-background-light px-[50px] py-[100px] grid grid-cols-2 grid-rows-[1fr] shadow-[0_0_40px_#00000030] max-[800px]:grid-cols-1 max-[800px]:grid-rows-[1fr_1fr] max-[735px]:px-[25px] max-[735px]:py-[75px] [@media(min-height:1400px)]:[min-height:auto]"
+	id="who-we-are"
+>
+	<div class="absolute right-0 top-0">
 		<DotGrid rows={4} />
 	</div>
-	<div class="bottom-dots">
+	<div class="absolute bottom-0 left-0">
 		<DotGrid rows={4} columns={15} />
 	</div>
-	<div class="text" use:scrollTrackable={(progress) => (p = progress)} style={textStyle}>
-		<h2>Who We Are</h2>
-		<p>
+	<div
+		class="z-[5] self-center justify-self-center will-change-transform"
+		use:scrollTrackable={(progress) => (p = progress)}
+		style={textStyle}
+	>
+		<h2 class="max-[735px]:text-left">Who We Are</h2>
+		<p class="w-[340px]">
 			A group of Cal Poly students inspired to use machine learning to solve problems and grow as a
 			community. We believe that self driven learning and the pursuit of impactful solutions are the
 			best ways to grow as developers and people.
 		</p>
 	</div>
-	<img class="illustration" src="/images/data-scientist.svg" alt="Data scientist" />
+	<img
+		class="z-[5] max-w-[50%] self-center justify-self-center"
+		src="/images/data-scientist.svg"
+		alt="Data scientist"
+	/>
 </section>
-
-<style lang="scss">
-	.WhoWeAre {
-		background-color: var(--color-background-light);
-		box-shadow: 0 0 40px #00000030;
-		display: grid;
-		grid-template-rows: 1fr;
-		grid-template-columns: 1fr 1fr;
-
-		@media screen and (max-width: 800px) {
-			grid-template-columns: 1fr;
-			grid-template-rows: 1fr 1fr;
-		}
-	}
-
-	.text {
-		align-self: center;
-		justify-self: center;
-		z-index: 5;
-		will-change: transform;
-
-		p {
-			width: 340px;
-		}
-	}
-	.illustration {
-		align-self: center;
-		justify-self: center;
-		max-width: 50%;
-		z-index: 5;
-	}
-
-	.top-dots,
-	.bottom-dots {
-		position: absolute;
-	}
-
-	.top-dots {
-		top: 0;
-		right: 0;
-	}
-
-	.bottom-dots {
-		bottom: 0;
-		left: 0;
-	}
-</style>

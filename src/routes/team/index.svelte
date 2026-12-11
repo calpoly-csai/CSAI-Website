@@ -7,18 +7,22 @@
 		login: string;
 		id: number;
 		node_id: string;
-		avatar_url: string; 
-		html_url: string; 
+		avatar_url: string;
+		html_url: string;
 	}
 
 	const officerPath = '/images/officers/';
-	
+
 	// Executive Board
 	const executiveBoard = [
 		{ name: 'Jason Jelincic', title: 'President', image: 'Jason Jelincic.jpg' },
 		{ name: 'Parker Jones', title: 'Director of Meetings', image: 'ParkerJones.jpg' },
 		{ name: 'Muzart Tuman', title: 'Director of Projects', image: 'MuzTum_Muzart Tuman.jpeg' },
-		{ name: 'Thomas Spieler', title: 'Director of Operations and Finances', image: 'ThomasSpieler.jpg' },
+		{
+			name: 'Thomas Spieler',
+			title: 'Director of Operations and Finances',
+			image: 'ThomasSpieler.jpg'
+		},
 		{ name: 'Isha Varrier', title: 'Director of External Affairs', image: 'IshaVarrier.png' }
 	];
 
@@ -37,7 +41,11 @@
 	];
 
 	const projectsBranch = [
-		{ name: 'Alexios Sideris', title: 'Associate Director of Projects', image: 'Alexios Sideris.jpg' },
+		{
+			name: 'Alexios Sideris',
+			title: 'Associate Director of Projects',
+			image: 'Alexios Sideris.jpg'
+		},
 		{ name: 'Logan Barker', title: 'Project Lead', image: 'Logan Barker.jpeg' },
 		{ name: 'Gus Flusser', title: 'Project Lead', image: 'gus_flusser.png' },
 		{ name: 'Pranav Athreya', title: 'Project Lead', image: 'Pranav Athreya.jpeg' },
@@ -75,264 +83,120 @@
 	/>
 </svelte:head>
 
-<article class="Team">
-	<div class="backdrop">
-		<div class="top-dots">
+<article class="min-h-screen w-full bg-background-light">
+	<div class="fixed left-0 top-0 h-full w-full">
+		<div class="absolute right-0 top-0">
 			<DotGrid rows={7} columns={12} />
 		</div>
 
-		<div class="bottom-dots">
+		<div class="absolute bottom-0 left-0">
 			<DotGrid rows={5} columns={11} />
 		</div>
-		<div class="arcs">
-			<img src="/images/arcs.svg" alt="arcs" />
+		<div class="absolute bottom-0 right-0 w-1/2">
+			<img class="w-full" src="/images/arcs.svg" alt="arcs" />
 		</div>
 	</div>
-	<section class="officers">
-		<div class="header-section">
-			<h2>CSAI Team</h2>
-			<p class="description">
-				The officer team is available to assist members on their AI learning paths, advise development leaders on community projects, and carry out the administrative processes of the club.
+	<section
+		class="relative min-h-min w-full overflow-x-hidden px-[60px] pb-[120px] pt-[180px] max-[735px]:px-[30px] max-[735px]:pb-[60px] max-[735px]:pt-[140px]"
+	>
+		<div class="mx-auto mb-10 max-w-[1200px]">
+			<h2
+				class="mx-auto mb-5 max-w-[1200px] text-left text-[2.5em] font-bold tracking-[-0.02em] text-primary max-[735px]:text-left"
+			>
+				CSAI Team
+			</h2>
+			<p class="m-0 max-w-[600px] text-left text-[1.1em] leading-[1.6] text-text-dark opacity-80">
+				The officer team is available to assist members on their AI learning paths, advise
+				development leaders on community projects, and carry out the administrative processes of the
+				club.
 			</p>
 		</div>
 
-		<div class="branch-section">
-			<span class="branch-badge executive">Executive Board</span>
-			<ul class="officer-list">
+		<div class="mx-auto my-[60px] max-w-[1200px] text-left">
+			<span
+				class="mb-[30px] inline-block rounded-[20px] bg-primary px-5 py-2 text-[0.9em] font-semibold uppercase tracking-[0.05em] text-white"
+				>Executive Board</span
+			>
+			<ul class="m-0 flex list-none flex-wrap justify-start gap-[25px] p-0">
 				{#each executiveBoard as { name, title, image }}
 					<OfficerCard {name} {title} image={officerPath + image} />
 				{/each}
 			</ul>
 		</div>
 
-		<div class="branch-section">
-			<span class="branch-badge administrative">Administrative</span>
-			<ul class="officer-list">
+		<div class="mx-auto my-[60px] max-w-[1200px] text-left">
+			<span
+				class="mb-[30px] inline-block rounded-[20px] bg-[#1e3a8a] px-5 py-2 text-[0.9em] font-semibold uppercase tracking-[0.05em] text-white"
+				>Administrative</span
+			>
+			<ul class="m-0 flex list-none flex-wrap justify-start gap-[25px] p-0">
 				{#each administrativeBranch as { name, title, image }}
 					<OfficerCard {name} {title} image={officerPath + image} />
 				{/each}
 			</ul>
 		</div>
 
-		<div class="branch-section">
-			<span class="branch-badge external">External Affairs</span>
-			<ul class="officer-list">
+		<div class="mx-auto my-[60px] max-w-[1200px] text-left">
+			<span
+				class="mb-[30px] inline-block rounded-[20px] bg-[#3b82f6] px-5 py-2 text-[0.9em] font-semibold uppercase tracking-[0.05em] text-white"
+				>External Affairs</span
+			>
+			<ul class="m-0 flex list-none flex-wrap justify-start gap-[25px] p-0">
 				{#each externalAffairsBranch as { name, title, image }}
 					<OfficerCard {name} {title} image={officerPath + image} />
 				{/each}
 			</ul>
 		</div>
 
-		<div class="branch-section">
-			<span class="branch-badge meetings">Meetings</span>
-			<ul class="officer-list">
+		<div class="mx-auto my-[60px] max-w-[1200px] text-left">
+			<span
+				class="mb-[30px] inline-block rounded-[20px] bg-[#60a5fa] px-5 py-2 text-[0.9em] font-semibold uppercase tracking-[0.05em] text-white"
+				>Meetings</span
+			>
+			<ul class="m-0 flex list-none flex-wrap justify-start gap-[25px] p-0">
 				{#each meetingsBranch as { name, title, image }}
 					<OfficerCard {name} {title} image={officerPath + image} />
 				{/each}
 			</ul>
 		</div>
 
-		<div class="branch-section">
-			<span class="branch-badge projects">Projects</span>
-			<ul class="officer-list">
+		<div class="mx-auto my-[60px] max-w-[1200px] text-left">
+			<span
+				class="mb-[30px] inline-block rounded-[20px] bg-[#93c5fd] px-5 py-2 text-[0.9em] font-semibold uppercase tracking-[0.05em] text-white"
+				>Projects</span
+			>
+			<ul class="m-0 flex list-none flex-wrap justify-start gap-[25px] p-0">
 				{#each projectsBranch as { name, title, image }}
 					<OfficerCard {name} {title} image={officerPath + image} />
 				{/each}
 			</ul>
 		</div>
 	</section>
-	<section class="Contributors">
-		<div class="header-section">
-			<h2>Contributors</h2>
-			<p class="description">
+	<section
+		class="relative min-h-min w-full overflow-x-hidden bg-[linear-gradient(135deg,rgba(41,146,229,0.02)_0%,rgba(41,146,229,0.05)_100%)] px-[60px] pb-[120px] pt-[60px] max-[735px]:px-[30px] max-[735px]:pb-[60px] max-[735px]:pt-[60px]"
+	>
+		<div class="mx-auto mb-10 max-w-[1200px]">
+			<h2
+				class="mb-5 max-w-none text-left text-[2.5em] font-bold tracking-[-0.02em] text-primary max-[735px]:text-left"
+			>
+				Contributors
+			</h2>
+			<p class="m-0 max-w-[600px] text-left text-[1.1em] leading-[1.6] text-text-dark opacity-80">
 				CSAI community members apply their software engineering skills to large-scale collaborative
 				projects. Thank you to everyone who has contributed.
 			</p>
 		</div>
 
-		<ul class="contributor-list">
+		<ul class="mx-auto m-0 w-full max-w-[1200px] list-none p-0">
 			{#each members as member}
-				<li>
-					<a href={member.html_url} target="_blank">{member.login}</a>
+				<li class="m-0 inline-block p-0">
+					<a
+						class="m-2 block cursor-pointer rounded-lg border-l-4 border-primary bg-background-mid px-[25px] py-[15px] text-[16px] text-primary no-underline shadow-[0_2px_15px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white hover:shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
+						href={member.html_url}
+						target="_blank">{member.login}</a
+					>
 				</li>
 			{/each}
 		</ul>
 	</section>
 </article>
-
-<style lang="scss" global>
-	@import '../../scss/global.scss';
-	@import '../../scss/utils.scss';
-
-	.Team {
-		min-height: 100vh;
-		width: 100%;
-		background-color: var(--color-background-light);
-	}
-
-	.Team section {
-		position: relative;
-		min-height: min-content;
-		width: 100%;
-		padding: 120px 60px;
-		overflow-x: hidden;
-		@include viewport(small) {
-			padding: 60px 30px;
-		}
-	}
-
-	.Team section.officers {
-		padding-top: 180px;
-
-		@include viewport(small) {
-			padding-top: 140px;
-		}
-	}
-
-	.Team section.Contributors {
-		padding-top: 60px;
-		background: linear-gradient(135deg, rgba(41, 146, 229, 0.02) 0%, rgba(41, 146, 229, 0.05) 100%);
-	}
-
-	.Team p {
-		max-width: 600px;
-	}
-
-	.Team h2 {
-		margin: 0 auto 20px auto;
-		max-width: 1200px;
-		font-size: 2.5em;
-		color: var(--color-primary);
-		text-align: left;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-	}
-
-	.Team .header-section {
-		margin: 0 auto 40px auto;
-		max-width: 1200px;
-	}
-
-	.Team .header-section h2 {
-		margin: 0 0 20px 0;
-		max-width: none;
-	}
-
-	.Team .description {
-		margin: 0;
-		max-width: 600px;
-		text-align: left;
-		font-size: 1.1em;
-		line-height: 1.6;
-		color: var(--color-text-dark);
-		opacity: 0.8;
-	}
-	.backdrop {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-	}
-
-	.top-dots {
-		position: absolute;
-		top: 0;
-		right: 0;
-	}
-
-	.bottom-dots {
-		position: absolute;
-		bottom: 0;
-		left: 0;
-	}
-
-	.arcs {
-		position: absolute;
-		bottom: 0;
-		right: 0;
-		width: 50%;
-	}
-
-	.branch-section {
-		margin: 60px auto;
-		max-width: 1200px;
-		text-align: left;
-	}
-
-	.branch-badge {
-		display: inline-block;
-		padding: 8px 20px;
-		border-radius: 20px;
-		font-size: 0.9em;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		margin-bottom: 30px;
-		color: white;
-	}
-
-	.branch-badge.administrative {
-		background-color: #1e3a8a;
-	}
-
-	.branch-badge.external {
-		background-color: #3b82f6;
-	}
-
-	.branch-badge.meetings {
-		background-color: #60a5fa;
-	}
-
-	.branch-badge.projects {
-		background-color: #93c5fd;
-	}
-
-	.branch-badge.executive {
-		background-color: var(--color-primary);
-	}
-
-	.officer-list {
-		display: flex;
-		flex-wrap: wrap;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		gap: 25px;
-		justify-content: flex-start;
-	}
-
-	.contributor-list {
-		list-style: none;
-		width: 100%;
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 0;
-		a {
-			display: block;
-			color: var(--color-primary);
-			text-decoration: none;
-			margin: 8px;
-			padding: 15px 25px;
-			border-left: 4px solid var(--color-primary);
-			font-size: 16px;
-			background-color: var(--color-background-mid);
-			cursor: pointer;
-			transition: all 0.3s ease;
-			box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-			border-radius: 8px;
-
-			&:hover {
-				color: white;
-				background-color: var(--color-primary);
-				transform: translateY(-2px);
-				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-			}
-		}
-		li {
-			display: inline-block;
-			margin: 0;
-			padding: 0;
-		}
-	}
-</style>

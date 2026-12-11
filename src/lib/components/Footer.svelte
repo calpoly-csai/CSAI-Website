@@ -24,99 +24,33 @@
 	];
 </script>
 
-<footer>
-	<img class="logo" src="/images/logo-black.png" alt="CSAI Logo" />
-	<nav>
-		<h3>Navigation</h3>
-		<ul>
+<footer
+	class="relative z-20 grid w-full grid-rows-[1fr] grid-cols-[auto_auto_1fr_auto] items-start bg-white p-[50px] shadow-[0_0_20px_#00000012] max-[735px]:p-[35px]"
+>
+	<img class="h-[90px]" src="/images/logo-black.png" alt="CSAI Logo" />
+	<nav class="ml-10 max-w-[250px]">
+		<h3 class="mb-[10px] text-[25px]">Navigation</h3>
+		<ul class="m-0 list-none p-0">
 			{#each footerNav as { title, link }}
-				<li><a href={link}>{title}</a></li>
+				<li>
+					<a
+						class="my-[5px] block font-[inherit] text-text-dark underline visited:text-[#838383]"
+						href={link}>{title}</a
+					>
+				</li>
 			{/each}
 		</ul>
 	</nav>
-	<ul class="social-media">
+	<ul class="m-0 list-none self-end justify-self-end p-0 text-right">
 		{#each socialMedia as { icon, link, label }}
-			<button class="wrapper" aria-label={label}>
-				<a href={link} target="_blank"><svelte:component this={icon} /></a>
+			<button
+				class="wrapper mx-[10px] inline-block h-[30px] w-[30px] max-[735px]:mx-0 max-[735px]:my-[10px] max-[735px]:block"
+				aria-label={label}
+			>
+				<a class="text-primary hover:text-primary-variant" href={link} target="_blank"
+					><svelte:component this={icon} /></a
+				>
 			</button>
 		{/each}
 	</ul>
 </footer>
-
-<style lang="scss">
-	@import '../../scss/utils.scss';
-	footer {
-		position: relative;
-		display: grid;
-		grid-template-rows: 1fr;
-		grid-template-columns: auto auto 1fr auto;
-		align-items: flex-start;
-		z-index: 20;
-		width: 100%;
-		padding: 50px;
-		background-color: white;
-		box-shadow: 0 0 20px #00000012;
-
-		@include viewport(small) {
-			padding: 35px;
-		}
-
-		h3 {
-			font-size: 25px;
-			margin-bottom: 10px;
-		}
-
-		ul {
-			list-style: none;
-			margin: 0;
-			padding: 0;
-		}
-
-		.logo {
-			height: 90px;
-		}
-
-		nav {
-			max-width: 250px;
-			margin-left: 40px;
-
-			a {
-				display: block;
-
-				color: var(--color-text-dark);
-				text-decoration: underline;
-				font-family: inherit;
-				margin: 5px 0;
-
-				&:visited {
-					color: rgb(131, 131, 131);
-				}
-			}
-		}
-
-		.social-media {
-			align-self: flex-end;
-			justify-self: flex-end;
-			text-align: right;
-
-			button {
-				display: inline-block;
-				margin: 0 10px;
-				width: 30px;
-				height: 30px;
-
-				@include viewport(small) {
-					display: block;
-					margin: 10px 0;
-				}
-			}
-
-			a {
-				color: var(--color-primary);
-				&:hover {
-					color: var(--color-primary-variant);
-				}
-			}
-		}
-	}
-</style>
