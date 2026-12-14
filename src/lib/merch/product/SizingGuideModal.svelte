@@ -30,40 +30,14 @@
 	}}
 />
 {#if shown}
-	<div class="modal-wrapper">
-		<div class="modal">
-			<span class="close" on:click={() => hide()}> &times;</span>
+	<div class="fixed left-0 top-0 z-[200] h-[200vh] w-full overflow-hidden bg-[rgba(0,0,0,0.6)]">
+		<div
+			class="mx-auto my-[15%] max-h-[500px] max-w-[80vw] overflow-y-auto bg-white p-8 shadow-[0_4px_6px_rgba(0,0,0,0.1)]"
+		>
+			<span class="float-right cursor-pointer hover:font-bold" on:click={() => hide()}>
+				&times;</span
+			>
 			<slot />
 		</div>
 	</div>
 {/if}
-
-<style>
-	.modal-wrapper {
-		background-color: rgba(0, 0, 0);
-		background-color: rgba(0, 0, 0, 0.6);
-		position: fixed;
-		width: 100%;
-		height: 200vh;
-		top: 0;
-		left: 0;
-		z-index: 200;
-		overflow: hidden;
-	}
-	.modal {
-		background-color: white;
-		max-width: 80vw;
-		max-height: 500px;
-		overflow-y: auto;
-		padding: 2rem;
-		margin: 15% auto;
-		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-	}
-	.close {
-		float: right;
-		cursor: pointer;
-	}
-	.close:hover {
-		font-weight: bold;
-	}
-</style>

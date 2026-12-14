@@ -95,67 +95,124 @@
 
 <!--individual product page: size, prod description, price, etc-->
 
-<div class="product-header">
-	<button class="back-button" on:click={handleBack}>
+<div class="mt-20 flex items-center justify-between pl-[50px]">
+	<button
+		class="mt-10 border-0 bg-transparent text-black hover:rounded-full hover:bg-[rgba(107,110,167,0.1)]"
+		on:click={handleBack}
+	>
 		<ArrowLeftIcon />
 	</button>
 </div>
 <CartDrawer />
-<div class="product-display">
-	<div class="product-image">
-		<img src={product.imgURLS[currentImageIndex]} alt={product.productName} class="main-image" />
-		<div class="image-navigation">
-			<button on:click={prevImage}>❮</button>
-			<div class="dots">
+<div
+	class="mx-auto grid min-h-[90vh] max-w-[1200px] grid-cols-2 gap-[140px] rounded-[10px] px-24 pb-24 font-inter max-[1024px]:flex max-[1024px]:min-h-screen max-[1024px]:flex-col max-[1024px]:items-center max-[1024px]:px-[50px] min-[768px]:max-[1024px]:gap-5 max-[767px]:gap-[0.5px]"
+>
+	<div
+		class="relative my-10 w-full max-w-[600px] max-[1024px]:mt-5 max-[767px]:h-auto max-[767px]:w-[90%] min-[768px]:max-[1024px]:w-3/5"
+	>
+		<img
+			src={product.imgURLS[currentImageIndex]}
+			alt={product.productName}
+			class="block h-auto w-full"
+		/>
+		<div class="mt-[10px] flex justify-center">
+			<button
+				class="mx-5 w-[10px] border-0 bg-transparent px-1 pb-[2px] pl-px pr-1 pt-[5px] text-[20px] text-[rgb(156,199,219)]"
+				on:click={prevImage}>❮</button
+			>
+			<div class="mt-[10px] text-center">
 				{#each product.imgURLS as _, index}
 					<span
-						class="dot"
-						class:selected={currentImageIndex === index}
+						class="mx-1 inline-block h-[10px] w-[10px] cursor-pointer rounded-full bg-[#bbb]"
+						class:bg-[#717171]={currentImageIndex === index}
 						on:click={() => selectImage(index)}
 					/>
 				{/each}
 			</div>
-			<button on:click={nextImage}>❯</button>
+			<button
+				class="mx-5 w-[10px] border-0 bg-transparent px-1 pb-[2px] pl-px pr-1 pt-[5px] text-[20px] text-[rgb(156,199,219)]"
+				on:click={nextImage}>❯</button
+			>
 		</div>
 	</div>
-	<div class="product-details">
-		<h1>{product.productName}</h1>
-		<p>{product.productDescription}</p>
-		<div class="sizes">
+	<div
+		class="mt-[27px] justify-center max-[1024px]:mt-[10px] max-[1024px]:flex max-[1024px]:flex-col min-[768px]:max-[1024px]:px-[90px] max-[767px]:px-5"
+	>
+		<h1
+			class="mb-[3px] text-[50px] font-bold italic min-[768px]:max-[1024px]:text-[44px] max-[767px]:text-[30px]"
+		>
+			{product.productName}
+		</h1>
+		<p
+			class="mt-4 mb-0 text-[15px] leading-[1.2] text-[#666] min-[768px]:max-[1024px]:text-[18px] max-[767px]:text-[16px]"
+		>
+			{product.productDescription}
+		</p>
+		<div
+			class="mt-8 flex gap-4 min-[768px]:max-[1024px]:mt-5 min-[768px]:max-[1024px]:w-full max-[767px]:mt-6 max-[767px]:gap-2"
+		>
 			{#each product.sizes as size}
 				<button
-					class="larger-size-button"
+					class="box-border flex h-[47px] w-[47px] items-center justify-center rounded-full border-0 bg-[#ccc] p-0 text-[16px] font-bold text-[#333] hover:bg-[#bbb] min-[768px]:max-[1024px]:h-[60px] min-[768px]:max-[1024px]:w-[60px] min-[768px]:max-[1024px]:text-[20px] max-[767px]:h-10 max-[767px]:w-10 max-[767px]:text-[14px]"
 					on:click={() => {
 						selectedSize = size;
 						triggerGlow();
 					}}
-					class:selected={selectedSize === size}>{size}</button
+					class:border-2={selectedSize === size}
+					class:border-[rgb(47,113,156)]={selectedSize === size}
+					class:bg-[rgb(96,156,206)]={selectedSize === size}>{size}</button
 				>
 			{/each}
 		</div>
 		{#if product.hasSizingGuide}
-			<button class="modal-button" on:click={() => modal.show()}> SIZING GUIDE</button>
+			<button
+				class="bg-transparent pl-0 pt-5 text-left text-black underline hover:bg-transparent hover:pl-0 hover:pt-5 hover:text-[rgb(57,114,167)]"
+				on:click={() => modal.show()}
+			>
+				SIZING GUIDE</button
+			>
 			<SizingGuideModal bind:this={modal}>
 				{#if product.sizeGuide.length == 3}
-					<img src={product.sizeGuide[2]} alt={product.productName} class="modal-image" />
+					<img
+						src={product.sizeGuide[2]}
+						alt={product.productName}
+						class="mx-auto block w-full max-w-[700px]"
+					/>
 				{/if}
-				<span class="tabs">
+				<span class="mb-5 flex justify-start">
 					<button
 						on:click={() => (selectedTab = 0)}
-						class={selectedTab === 0 ? 'active' : 'inactive'}>INCHES</button
+						class={`${
+							selectedTab === 0 ? 'font-bold text-black underline' : 'text-gray-500 no-underline'
+						} mx-[10px] cursor-pointer border-0 bg-transparent p-[10px]`}>INCHES</button
 					>
 					<button
 						on:click={() => (selectedTab = 1)}
-						class={selectedTab === 1 ? 'active' : 'inactive'}>CM</button
+						class={`${
+							selectedTab === 1 ? 'font-bold text-black underline' : 'text-gray-500 no-underline'
+						} mx-[10px] cursor-pointer border-0 bg-transparent p-[10px]`}>CM</button
 					>
 				</span>
-				<img src={product.sizeGuide[selectedTab]} alt={product.productName} class="modal-image" />
+				<img
+					src={product.sizeGuide[selectedTab]}
+					alt={product.productName}
+					class="mx-auto block w-full max-w-[700px]"
+				/>
 			</SizingGuideModal>
 		{/if}
-		<div class="price-add-to-cart">
-			<span class="total-price">Price: ${product.price}</span>
+		<div
+			class="mt-14 flex w-full max-w-[350px] items-center justify-center rounded-3xl bg-[#dfdfef] min-[768px]:max-[1024px]:my-[30px] min-[768px]:max-[1024px]:max-w-[500px] min-[768px]:max-[1024px]:justify-between min-[768px]:max-[1024px]:p-[10px] max-[767px]:my-9"
+		>
+			<span
+				class="ml-6 mr-12 text-[20px] font-bold italic min-[768px]:max-[1024px]:ml-6 min-[768px]:max-[1024px]:mr-9 min-[768px]:max-[1024px]:text-[25px] max-[767px]:ml-5 max-[767px]:mr-2 max-[767px]:text-[15px]"
+				>Price: ${product.price}</span
+			>
 			<button
-				class={buttonGlows ? 'glow' : ''}
+				class={`ml-0 my-4 rounded-[15px] border-0 bg-[#a8ada8] px-6 py-3 text-[16px] ${
+					buttonGlows
+						? 'min-[768px]:animate-zoomIn max-[767px]:animate-zoomInMobile bg-[rgb(23,143,208)]'
+						: ''
+				} max-[767px]:m-[10px] max-[767px]:ml-[10px] max-[767px]:px-6 max-[767px]:py-3 max-[767px]:text-[12px] min-[768px]:max-[1024px]:m-4 min-[768px]:max-[1024px]:px-[30px] min-[768px]:max-[1024px]:py-5 min-[768px]:max-[1024px]:text-2xl`}
 				disabled={!selectedSize}
 				on:click={() => {
 					handleAddToCart();
@@ -165,478 +222,3 @@
 		</div>
 	</div>
 </div>
-
-<style lang="scss" global>
-	@import '../../../scss/global.scss';
-	@import '../../../scss/utils.scss';
-	@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-	.tabs {
-		display: flex;
-		justify-content: left;
-		margin-bottom: 20px;
-	}
-
-	.tabs button {
-		padding: 10px;
-		margin: 0 10px;
-		cursor: pointer;
-		background-color: transparent;
-		border: none;
-	}
-
-	.tabs button.active {
-		font-weight: bold;
-		color: rgb(0, 0, 0);
-		text-decoration: underline;
-		color: rgb(0, 0, 0);
-	}
-	button.inactive {
-		color: gray;
-		text-decoration: none;
-	}
-
-	.modal-image {
-		width: 100%;
-		max-width: 700px;
-		display: block;
-		margin: 0 auto;
-	}
-
-	.modal-button {
-		background-color: transparent;
-		color: black;
-		text-align: left;
-		padding-left: 0;
-		padding-top: 20px;
-		text-decoration: underline;
-	}
-
-	.modal-button:hover {
-		background-color: transparent;
-		color: rgb(57, 114, 167);
-		text-align: left;
-		padding-left: 0;
-		padding-top: 20px;
-	}
-
-	.product-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		left: 0px;
-		padding-left: 50px;
-		margin-top: 80px;
-	}
-
-	.back-button {
-		// margin-left: 190px;
-		margin-top: 40px;
-		background: transparent;
-		border: none;
-		color: black;
-		cursor: pointer;
-	}
-
-	.back-button:hover {
-		background-color: rgba(107, 110, 167, 0.1);
-		border-radius: 50%;
-	}
-
-	.product-display {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		padding: 0px 96px 96px 96px;
-		border-radius: 10px;
-		font-family: 'Inter', sans-serif;
-		max-width: 1200px;
-		margin: 0 auto;
-		gap: 140px;
-		min-height: 90vh;
-	}
-
-	.product-details {
-		margin-top: 27px;
-		justify-content: center;
-	}
-
-	//product name
-	.product-details h1 {
-		font-size: 50px;
-		top: 0;
-		font-weight: bold;
-		font-style: italic;
-		margin-bottom: 3px;
-	}
-
-	.product-details p {
-		margin: 16px 0px 0px 0px;
-		font-size: 15px;
-		color: #666;
-		line-height: 1.2;
-	}
-
-	//product sizes
-	.sizes {
-		display: flex;
-		gap: 16px;
-		margin-top: 32px;
-	}
-
-	.sizes button {
-		width: 47px;
-		height: 47px;
-		background-color: #ccc;
-		border-radius: 50%;
-		border: none;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		font-size: 16px;
-		color: #333;
-		font-weight: bold;
-		cursor: pointer;
-		box-sizing: border-box;
-		padding: 0;
-	}
-
-	// larger size button specific styling
-	.larger-size-button {
-		width: 90px;
-		height: 90px;
-		font-size: 18px;
-	}
-
-	.sizes button:hover {
-		background-color: #bbb;
-	}
-
-	.sizes button.selected {
-		outline: none;
-		border: 2px solid rgb(47, 113, 156);
-		background-color: rgb(96, 156, 206);
-	}
-
-	.sizing-guide-link {
-		margin-top: 20px;
-		text-decoration: none;
-		color: rgb(51, 138, 209);
-	}
-
-	.sizing-guide-link:hover {
-		margin-top: 20px;
-		text-decoration: underline;
-		color: rgb(96, 156, 206);
-	}
-
-	.product-image {
-		position: relative;
-		width: 100%;
-		max-width: 600px;
-		margin: 40px 0px;
-	}
-
-	.product-image img {
-		width: 100%;
-		height: auto;
-		display: block;
-	}
-
-	.image-navigation {
-		display: flex;
-		justify-content: center;
-		margin-top: 10px;
-	}
-
-	.image-navigation button {
-		width: 10px;
-		padding: 5px 4px 2px 1px;
-		font-size: 20px;
-		background-color: transparent;
-		color: rgb(156, 199, 219);
-		border: none;
-		cursor: pointer;
-		margin: 0px 20px;
-	}
-
-	.prev-button,
-	.next-button {
-		width: 10px;
-		height: 10px;
-		background-color: rgba(255, 255, 255, 0.7);
-		border: none;
-		cursor: pointer;
-		margin: 0 4px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 0;
-	}
-
-	.dots {
-		text-align: center;
-		margin-top: 10px;
-	}
-
-	.dot {
-		height: 10px;
-		width: 10px;
-		margin: 0 4px;
-		background-color: #bbb;
-		border-radius: 50%;
-		display: inline-block;
-		cursor: pointer;
-	}
-
-	.dot.selected {
-		background-color: #717171;
-	}
-	.product-image img {
-		width: 100%;
-		height: auto;
-		display: block;
-	}
-
-	.price-add-to-cart {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 100%;
-		max-width: 350px;
-		margin-top: 56px;
-		background-color: #dfdfef;
-		border-radius: 24px;
-	}
-
-	.total-price {
-		margin-left: 24px;
-		margin-right: 48px;
-		font-size: 20px;
-		font-weight: bold;
-		font-style: italic;
-	}
-
-	.price-add-to-cart button {
-		margin: 16px;
-		margin-left: 0;
-		padding: 12px 24px;
-		background-color: #a8ada8;
-		border: none;
-		border-radius: 15px;
-		font-size: 16px;
-		cursor: pointer;
-	}
-
-	.price-add-to-cart button.glow {
-		background-color: rgb(23, 143, 208);
-		animation: zoomIn 0.9s ease;
-	}
-	@keyframes zoomIn {
-		0% {
-			transform: scale(1);
-		}
-		50% {
-			transform: scale(1.2);
-		}
-		100% {
-			transform: scale(1);
-		}
-	}
-
-	// MEDIA QUERIES -----------------------------------------------
-	//phone
-	@media (max-width: 767px) {
-		.product-display {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 0.5px;
-			padding: 0px 50px;
-			min-height: 100vh;
-		}
-
-		.product-header {
-			padding: 0 10px;
-		}
-
-		.product-details {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			margin-top: 10px;
-			padding: 0px 20px;
-		}
-
-		.product-image {
-			margin-top: 20px;
-			width: 90%;
-			height: auto;
-		}
-
-		.product-image .zoomed-image {
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			width: 90%;
-			height: auto;
-			opacity: 0;
-			transition: opacity 0.3s ease;
-			transform: translate(-50%, -50%);
-		}
-
-		.product-details h1 {
-			font-size: 30px;
-		}
-
-		.product-details p {
-			font-size: 16px;
-		}
-
-		.sizes {
-			gap: 8px;
-			margin-top: 24px;
-		}
-
-		.sizes button {
-			width: 40px;
-			height: 40px;
-			font-size: 14px;
-		}
-
-		.sizes button.selected {
-			outline: none;
-			border: 2px solid rgb(47, 113, 156);
-			background-color: rgb(96, 156, 206);
-		}
-
-		.total-price {
-			margin-left: 16px;
-			margin-right: 32px;
-			font-size: 18px;
-		}
-
-		.price-add-to-cart {
-			width: 100%;
-			max-width: 350px;
-			margin: 36px 0px;
-			background-color: #dfdfef;
-			border-radius: 24px;
-		}
-
-		.total-price {
-			margin-left: 20px;
-			margin-right: 8px;
-			font-size: 15px;
-			font-weight: bold;
-			font-style: italic;
-		}
-
-		.price-add-to-cart button {
-			margin: 10px;
-			margin-left: 10px;
-			padding: 12px 24px;
-			background-color: #a8ada8;
-			border: none;
-			border-radius: 15px;
-			font-size: 12px;
-			cursor: pointer;
-		}
-		@keyframes zoomIn {
-			0% {
-				transform: scale(1);
-			}
-			50% {
-				transform: scale(1.1);
-			}
-			100% {
-				transform: scale(1);
-			}
-		}
-	}
-
-	// ipad
-	@media (min-width: 768px) and (max-width: 1024px) {
-		.product-display {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 20px;
-			padding: 0 50px;
-			min-height: 100vh;
-		}
-
-		.product-header {
-			padding: 0 20px;
-		}
-
-		.product-details {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			margin-top: 10px;
-			padding: 0px 90px;
-			// width: 100%;
-		}
-
-		.product-image {
-			margin-top: 20px;
-			width: 60%;
-			height: auto;
-		}
-
-		.product-details h1 {
-			font-size: 44px;
-		}
-
-		.product-details p {
-			font-size: 18px;
-		}
-
-		.sizes {
-			width: 100%;
-			gap: 8px;
-			margin-top: 20px;
-		}
-
-		.sizes button {
-			width: 60px;
-			height: 60px;
-			font-size: 20px;
-		}
-
-		.sizes button.selected {
-			outline: none;
-			border: 2px solid rgb(47, 113, 156);
-			background-color: rgb(96, 156, 206);
-		}
-
-		.total-price {
-			margin-left: 24px;
-			margin-right: 36px;
-			font-size: 20px;
-		}
-
-		.price-add-to-cart {
-			width: 100%;
-			max-width: 500px;
-			margin: 30px 0px;
-			background-color: #dfdfef;
-			border-radius: 24px;
-			display: flex;
-			justify-content: space-between;
-			padding: 10px;
-		}
-
-		.price-add-to-cart .total-price {
-			font-size: 25px;
-		}
-
-		.price-add-to-cart button {
-			margin: 16px;
-			padding: 20px 30px;
-			border: none;
-			border-radius: 15px;
-			font-size: 24px;
-			cursor: pointer;
-		}
-	}
-</style>

@@ -8,26 +8,11 @@
 </script>
 
 <div
-	class="DotGrid"
+	class="grid grid-rows-[repeat(var(--rows),min-content)] grid-cols-[repeat(var(--columns),min-content)]"
 	aria-hidden="true"
 	style="--columns:{columns};--rows:{rows};--size:{size}px;--margin:{margin}px; --color:{color}"
 >
 	{#each dotList as _}
-		<div class="dot" />
+		<div class="m-[var(--margin)] h-[var(--size)] w-[var(--size)] rounded-full bg-[var(--color)]" />
 	{/each}
 </div>
-
-<style>
-	.DotGrid {
-		display: grid;
-		grid-template-rows: repeat(var(--rows), min-content);
-		grid-template-columns: repeat(var(--columns), min-content);
-	}
-	.dot {
-		width: var(--size);
-		height: var(--size);
-		border-radius: 50%;
-		margin: var(--margin);
-		background-color: var(--color);
-	}
-</style>

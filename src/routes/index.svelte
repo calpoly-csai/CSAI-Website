@@ -29,7 +29,7 @@
 	/>
 </svelte:head>
 
-<article class="Home">
+<article>
 	<Hero />
 	<WhoWeAre />
 	<WhatWeDo />
@@ -37,29 +37,3 @@
 	<Projects />
 	<GetInvolved />
 </article>
-
-<style lang="scss" global>
-	@import '../scss/global.scss';
-	@import '../scss/utils.scss';
-	.Home section {
-		position: relative;
-		width: 100%;
-		min-height: 100vh;
-		padding: 100px 50px;
-		background-color: var(--color-background-light);
-		overflow-x: hidden;
-
-		@media screen and (min-height: 1400px) {
-			min-height: auto;
-		}
-
-		@include viewport(small) {
-			padding: 75px 25px;
-
-			h2,
-			h3 {
-				text-align: left;
-			}
-		}
-	}
-</style>

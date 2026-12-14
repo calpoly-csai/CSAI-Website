@@ -4,12 +4,20 @@
 	<meta name="theme-color" content="#2992e5" />
 	<meta name="description" content="CSAI merch order successful." />
 </svelte:head>
-<div class="container">
-	<div class="right-section">
-		<div class="note">
-			<h2>THANKS FOR SUPPORTING CSAI</h2>
-			<h1>Your order was completed <br /> successfully!</h1>
-			<p>
+<div
+	class="relative z-[1] mt-[180px] ml-[50px] grid min-h-[calc(140vh_-_180px_-_180px_-_100px)] grid-cols-[0.9fr_0.1fr] bg-[radial-gradient(circle_at_top_left,rgba(41,146,229,0.15),transparent_35%),linear-gradient(180deg,#f8fbff_0%,#eef5ff_100%)] p-[150px] max-[768px]:ml-5 max-[768px]:grid-cols-1 max-[768px]:p-[100px] max-[480px]:p-[50px]"
+>
+	<div class="relative">
+		<div
+			class="rounded-[10px] border-2 border-[rgba(6,61,119,0.8)] bg-[rgba(255,255,255,0.9)] p-[30px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-[768px]:p-5 max-[480px]:p-[15px]"
+		>
+			<h2 class="text-[29px] text-[#333] max-[768px]:text-2xl max-[480px]:text-xl">
+				THANKS FOR SUPPORTING CSAI
+			</h2>
+			<h1 class="text-[50px] font-thin text-[#222] max-[768px]:text-[36px] max-[480px]:text-[28px]">
+				Your order was completed <br /> successfully!
+			</h1>
+			<p class="text-[#555] leading-[1.5] max-[480px]:text-[14px]">
 				We appreciate you for your support. To receive your order, talk to Leo Horwitz or Thomas
 				Spieler at our next meeting to pay with cash or Venmo. We look forward to seeing you! (If
 				you don't know our faces, feel free to check out our photos on the "Team" page)
@@ -17,92 +25,3 @@
 		</div>
 	</div>
 </div>
-
-<style>
-	/* general  */
-	@import '../../../../scss/global.scss';
-	@import '../../../../scss/utils.scss';
-	@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-	.container {
-		margin-top: 180px;
-		margin-left: 50px;
-		display: grid;
-		grid-template-columns: 0.9fr 0.1fr;
-		padding: 150px;
-		min-height: calc(140vh - 180px - 180px - 100px);
-		position: relative;
-		z-index: 1;
-		background:
-			radial-gradient(circle at top left, rgba(41, 146, 229, 0.15), transparent 35%),
-			linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
-	}
-
-	.right-section {
-		position: relative;
-	}
-
-	.note {
-		border: 2px solid rgba(6, 61, 119, 0.8);
-		border-radius: 10px;
-		padding: 30px;
-		background-color: rgba(255, 255, 255, 0.9);
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-	}
-
-	.right-section h2 {
-		font-size: 29px;
-		color: #333;
-	}
-	.right-section h1 {
-		font-size: 50px;
-		font-weight: 100;
-		color: #222;
-	}
-
-	.right-section p {
-		color: #555;
-		line-height: 1.5;
-	}
-
-	/* Media Queries */
-	@media (max-width: 768px) {
-		.container {
-			margin-left: 20px;
-			padding: 100px;
-			grid-template-columns: 1fr;
-		}
-
-		.note {
-			padding: 20px;
-		}
-
-		.right-section h2 {
-			font-size: 24px;
-		}
-		.right-section h1 {
-			font-size: 36px;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.container {
-			padding: 50px;
-		}
-
-		.note {
-			padding: 15px;
-		}
-
-		.right-section h2 {
-			font-size: 20px;
-		}
-		.right-section h1 {
-			font-size: 28px;
-		}
-
-		p {
-			font-size: 14px;
-		}
-	}
-</style>

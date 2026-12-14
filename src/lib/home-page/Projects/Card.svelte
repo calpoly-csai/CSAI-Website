@@ -5,60 +5,22 @@
 	export let repositoryLink: string;
 </script>
 
-<li class="Card">
-	<div class="icon-wrapper"><slot name="icon" /></div>
+<li
+	class="relative my-[30px] mx-[15px] grid w-[330px] max-w-[90%] rounded-[9px] border border-[#dbdbdb] bg-background-light px-[30px] pb-[30px] pt-[50px] shadow-[0_0_30px_rgba(0,0,0,0.08)] max-[735px]:my-[35px] max-[735px]:mx-0"
+>
+	<div
+		class="absolute left-10 top-0 grid h-[80px] w-[80px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-secondary-variant p-5 text-white"
+	>
+		<slot name="icon" />
+	</div>
 	<div class="content">
 		<h3>{title}</h3>
 		<p>{description}</p>
 	</div>
 
-	<ul class="resources">
+	<ul class="m-0 list-none self-end justify-self-end p-0">
 		<li>
 			<a href={repositoryLink} target="_blank"><GithubIcon size="34" /></a>
 		</li>
 	</ul>
 </li>
-
-<style lang="scss">
-	@import '../../../scss/utils';
-
-	.Card {
-		position: relative;
-		background-color: var(--color-background-light);
-		display: grid;
-		box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
-		border-radius: 9px;
-		border: 1px solid #dbdbdb;
-		padding: 30px;
-		padding-top: 50px;
-		width: 330px;
-		max-width: 90%;
-		margin: 30px 15px;
-
-		@include viewport(small) {
-			margin: 35px 0;
-		}
-	}
-	.icon-wrapper {
-		width: 80px;
-		height: 80px;
-		display: grid;
-		place-items: center;
-		padding: 20px;
-		background-color: var(--color-secondary-variant);
-		position: absolute;
-		top: 0;
-		left: 40px;
-		transform: translate(-50%, -50%);
-		color: white;
-		border-radius: 50%;
-	}
-
-	.resources {
-		align-self: flex-end;
-		justify-self: flex-end;
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-</style>
