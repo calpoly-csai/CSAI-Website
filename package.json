@@ -18,19 +18,21 @@
 		"eslint": "^8.13.0",
 		"eslint-config-prettier": "^8.1.0",
 		"eslint-plugin-svelte3": "^3.2.0",
+		"autoprefixer": "^10.4.20",
+		"postcss": "^8.4.49",
 		"prettier": "~2.2.1",
 		"prettier-plugin-svelte": "^2.2.0",
 		"svelte": "^3.47.0",
 		"svelte-check": "^2.0.0",
 		"svelte-feather-icons": "^4.0.0",
 		"svelte-preprocess": "^4.0.0",
+		"tailwindcss": "^3.4.17",
 		"tslib": "^2.0.0",
 		"typescript": "^4.0.0"
 	},
 	"type": "module",
 	"dependencies": {
 		"firebase": "^10.13.0",
-		"sass": "^1.77.8",
 		"svelte-media-query": "^1.1.1"
 	}
 }

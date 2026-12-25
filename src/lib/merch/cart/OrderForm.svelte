@@ -63,12 +63,13 @@
 	}
 </script>
 
-<div class="form-section">
+<div class="ml-5 flex-1 font-inter">
 	<h3>ORDER INFORMATION</h3>
 	<form>
-		<div class="input-group">
-			<label for="firstName">First Name</label>
+		<div class="mb-[15px] w-full max-w-[500px]">
+			<label class="mb-[5px] block text-[#042542]" for="firstName">First Name</label>
 			<input
+				class="mb-[10px] w-full rounded border border-[#ccc] p-2 focus:border-[rgb(6,61,119)] focus:outline-none"
 				type="text"
 				id="firstName"
 				bind:value={first}
@@ -76,12 +77,13 @@
 				required
 			/>
 			{#if firstNameError}
-				<p class="error">{firstNameError}</p>
+				<p class="text-[rgb(255,23,23)]">{firstNameError}</p>
 			{/if}
 		</div>
-		<div class="input-group">
-			<label for="lastName">Last Name</label>
+		<div class="mb-[15px] w-full max-w-[500px]">
+			<label class="mb-[5px] block text-[#042542]" for="lastName">Last Name</label>
 			<input
+				class="mb-[10px] w-full rounded border border-[#ccc] p-2 focus:border-[rgb(6,61,119)] focus:outline-none"
 				type="text"
 				id="lastName"
 				bind:value={last}
@@ -89,12 +91,13 @@
 				required
 			/>
 			{#if lastNameError}
-				<p class="error">{lastNameError}</p>
+				<p class="text-[rgb(255,23,23)]">{lastNameError}</p>
 			{/if}
 		</div>
-		<div class="input-group">
-			<label for="email">Cal Poly Email</label>
+		<div class="mb-[15px] w-full max-w-[500px]">
+			<label class="mb-[5px] block text-[#042542]" for="email">Cal Poly Email</label>
 			<input
+				class="mb-[10px] w-full rounded border border-[#ccc] p-2 focus:border-[rgb(6,61,119)] focus:outline-none"
 				type="email"
 				id="email"
 				bind:value={email}
@@ -102,13 +105,15 @@
 				required
 			/>
 			{#if emailError}
-				<p class="error">{emailError}</p>
+				<p class="text-[rgb(255,23,23)]">{emailError}</p>
 			{/if}
 		</div>
 	</form>
 
-	<div class="member-info">
-		<h5>ORDER PICKUP INFO</h5>
+	<div
+		class="mt-[30px] w-full max-w-[500px] rounded-[10px] border-2 border-[rgba(6,61,119,0.8)] bg-[rgb(195,229,242)] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.1)]"
+	>
+		<h5 class="text-[rgb(25,121,162)]">ORDER PICKUP INFO</h5>
 		<p>
 			Thank you for supporting CS+AI! To receive your order, talk to Leo Horwitz or Thomas Spieler
 			at our next meeting to pay with cash or Venmo! We look forward to seeing you! (If you don't
@@ -116,59 +121,3 @@
 		</p>
 	</div>
 </div>
-
-<style>
-	@import '../../../scss/global.scss';
-	@import '../../../scss/utils.scss';
-	/* form  */
-	.form-section {
-		flex: 1;
-		margin-left: 20px;
-		font-family: 'Inter', sans-serif;
-	}
-
-	.input-group {
-		max-width: 500px;
-		width: 100%;
-		margin-bottom: 15px;
-	}
-	input:focus {
-		border-color: rgb(6, 61, 119);
-		outline: none;
-	}
-
-	label {
-		display: block;
-		color: rgb(4, 37, 66);
-		margin-bottom: 5px;
-	}
-
-	input {
-		width: 100%;
-		padding: 8px;
-		margin-bottom: 10px;
-		border: 1px solid #ccc;
-		border-radius: 4px;
-	}
-	/* member info */
-	.member-info {
-		max-width: 500px;
-		width: 100%;
-		margin-top: 30px;
-		/* border-color: rgb(90, 26, 153); */
-		border-style: groove;
-		padding: 20px;
-		background-color: rgb(195, 229, 242);
-		border: 2px solid rgba(6, 61, 119, 0.8);
-		border-radius: 10px;
-		/* background-color: rgba(255, 255, 255, 0.9);  */
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-	}
-
-	.member-info h5 {
-		color: rgb(25, 121, 162);
-	}
-	.error {
-		color: rgb(255, 23, 23);
-	}
-</style>

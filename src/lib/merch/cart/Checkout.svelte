@@ -19,20 +19,24 @@
 	$: totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
 </script>
 
-<div class="main-page">
-	<div class="order-details">
-		<div class="top-section">
-			<h3>CONFIRM YOUR ORDER</h3>
-			<div class="titles">
-				<h5>PRODUCT</h5>
-				<h5>TOTAL</h5>
+<div
+	class="grid grid-cols-2 gap-10 pb-[220px] pl-[220px] max-[1024px]:grid-cols-1 max-[1024px]:place-items-center max-[1024px]:gap-[30px] max-[1024px]:px-[30px] max-[1024px]:pt-0 max-[1024px]:pb-0 max-[767px]:gap-[30px] max-[767px]:px-[30px] max-[767px]:pt-0 max-[767px]:pb-0 min-[768px]:max-[1024px]:min-h-[80vh]"
+>
+	<div
+		class="flex max-h-[800px] max-w-[500px] flex-col max-[767px]:m-0 max-[767px]:max-h-[350px] max-[767px]:p-0 max-[1024px]:max-h-[650px]"
+	>
+		<div>
+			<h3 class="max-[767px]:text-[22px]">CONFIRM YOUR ORDER</h3>
+			<div class="flex flex-row justify-between">
+				<h5 class="font-light">PRODUCT</h5>
+				<h5 class="font-light">TOTAL</h5>
 			</div>
-			<div class="divider" />
+			<div class="mb-5 mt-0 h-px w-full bg-[#ccc] p-0" />
 		</div>
-		<div class="cart-items">
+		<div class="flex-grow overflow-y-auto pr-[10px]">
 			{#if items.length > 0}
 				{#each items as item (item.id + '-' + item.size)}
-					<div class="item">
+					<div class="mb-[30px]">
 						<CartItem {item} {increaseQuantity} {decreaseQuantity} {removeFromCart} />
 					</div>
 				{/each}
@@ -41,11 +45,15 @@
 			{/if}
 		</div>
 	</div>
-	<div class="order-summary">
-		<div class="order-box">
+	<div class="mt-10 max-[1024px]:mb-0 max-[1024px]:mt-0 max-[767px]:mb-10">
+		<div
+			class="flex max-w-[400px] flex-col rounded-[20px] bg-[#ededec] p-16 max-[767px]:p-[35px] max-[1024px]:mb-0 max-[1024px]:w-full max-[1024px]:max-w-[500px]"
+		>
 			<h4>ORDER SUMMARY</h4>
-			<div class="summary-items">{totalItems} items</div>
-			<div class="subtotal">
+			<div class="flex justify-between border-b border-[rgba(2,8,38,0.08)] text-[rgb(94,94,121)]">
+				{totalItems} items
+			</div>
+			<div class="flex flex-row justify-between">
 				<p>SUBTOTAL</p>
 				<p><strong>${totalPrice}</strong></p>
 			</div>
@@ -58,174 +66,13 @@
 				</p>
 			</div> -->
 		</div>
-		<div class="checkout">
-			<button class="checkout-button" on:click={goToForm}> Checkout </button>
+		<div>
+			<button
+				class="mt-[50px] h-[60px] w-[400px] rounded-[30px] bg-[#282e57] text-center max-[767px]:w-full max-[1024px]:mb-10 max-[1024px]:w-full max-[1024px]:max-w-[500px]"
+				on:click={goToForm}
+			>
+				Checkout
+			</button>
 		</div>
 	</div>
 </div>
-
-<style>
-	/* top section */
-	.titles {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-	}
-	.top-section .divider {
-		width: 100%;
-		height: 1px;
-		background-color: #ccc;
-		margin: 20px 0;
-		margin-top: 0px;
-		padding-top: 0px;
-	}
-	h5 {
-		font-weight: 300;
-	}
-
-	.main-page {
-		/* margin-top: 180px; */
-		padding: 0px 0px 220px 220px;
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 40px;
-	}
-
-	/* order-details */
-	.order-details {
-		max-width: 500px;
-		max-height: 800px;
-		display: flex;
-		flex-direction: column;
-	}
-	.cart-items {
-		flex-grow: 1;
-		overflow-y: auto;
-		padding-right: 10px;
-	}
-	.item {
-		margin-bottom: 30px;
-	}
-	/* order summary */
-	.order-summary {
-		margin-top: 40px;
-	}
-	.order-box {
-		background-color: #ededec;
-		max-width: 400px;
-		padding: 4rem;
-		border-radius: 20px;
-		display: flex;
-		flex-direction: column;
-	}
-	.summary-items {
-		display: flex;
-		justify-content: space-between;
-		color: rgb(94, 94, 121);
-		border-bottom: 0.1rem solid rgba(2, 8, 38, 0.08);
-	}
-	.subtotal {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-	}
-	/* membership details */
-	.member-info {
-		margin-top: 20px;
-		padding: 15px;
-		border-style: dotted;
-		border-radius: 10px;
-		/* border-color: #ccc; */
-		background-color: rgb(195, 229, 242, 0.3);
-		/* border: 2px solid rgba(6, 61, 119, 0.8);  */
-	}
-
-	.member-info h5 {
-		font-weight: 800;
-		color: rgb(58, 127, 154);
-	}
-
-	/* checkout button */
-	.checkout-button {
-		margin-top: 50px;
-		text-align: center;
-		width: 400px;
-		height: 60px;
-		border-radius: 30px;
-		background-color: rgb(40, 46, 87);
-	}
-	/* mobile */
-	@media (min-width: 200px) and (max-width: 767px) {
-		.main-page {
-			padding: 0px 30px;
-			display: grid;
-			grid-template-columns: 1fr;
-			place-items: center;
-			gap: 30px;
-		}
-
-		.top-section h3 {
-			font-size: 22px;
-		}
-
-		.order-summary {
-			margin-top: 0px;
-			margin-bottom: 40px;
-		}
-
-		.order-box {
-			padding: 35px;
-		}
-
-		/* .subtotal p{
-            font-size: 12px;
-        }
-
-        .member-info p{
-            font-size: 10px;
-            line-height: normal;
-        } */
-
-		.checkout-button {
-			width: 100%;
-		}
-
-		.order-details {
-			margin: 0px 0px;
-			padding: 0px;
-			max-height: 350px;
-		}
-	}
-
-	/* ipads -- TODO fix this*/
-	@media (min-width: 768px) and (max-width: 1024px) {
-		.main-page {
-			padding: 0px 30px;
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 30px;
-			place-items: center;
-			min-height: 80vh;
-		}
-
-		.order-details {
-			max-height: 650px;
-		}
-
-		.order-summary {
-			margin-top: 0px;
-			margin-bottom: 0px;
-		}
-		.order-box {
-			width: 100%;
-			max-width: 500px;
-			margin-bottom: 0px;
-		}
-
-		.checkout-button {
-			width: 100%;
-			max-width: 500px;
-			margin-bottom: 40px;
-		}
-	}
-</style>

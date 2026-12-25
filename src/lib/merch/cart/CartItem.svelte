@@ -11,23 +11,38 @@
 	$: specificItemTotalPrice = (item.price * item.quantity).toFixed(2);
 </script>
 
-<div class="product-info">
-	<img src={item.images[0]} alt={item.name} class="size-12 object-cover rounded mr-4" />
-	<div class="details">
-		<p class="item-name">{item.name}</p>
-		<p>${item.price.toFixed(2)}</p>
-		<p>SIZE: {item.size}</p>
+<div class="flex max-[550px]:max-w-[49px] items-start">
+	<img
+		src={item.images[0]}
+		alt={item.name}
+		class="mr-3 h-20 w-20 rounded-lg object-cover max-[550px]:mb-[10px] max-[550px]:h-[50px] max-[550px]:w-[50px]"
+	/>
+	<div class="flex flex-col max-[550px]:w-full">
+		<p class="m-0 text-[17px] font-medium max-[550px]:text-[16px]">{item.name}</p>
+		<p class="m-0 text-[14px] text-[#333] max-[550px]:text-[12px]">${item.price.toFixed(2)}</p>
+		<p class="m-0 text-[14px] text-[#333] max-[550px]:text-[12px]">SIZE: {item.size}</p>
 		<!-- quantity controls and delete button -->
 		{#if !readOnly}
-			<div class="quantity-and-delete">
-				<button on:click={() => decreaseQuantity(item.id, item.size)}>
+			<div
+				class="mt-[10px] flex w-full max-w-[200px] items-center justify-between max-[550px]:justify-start"
+			>
+				<button
+					class="border-0 bg-transparent text-[#333] hover:text-[#aabdcc] max-[550px]:p-5"
+					on:click={() => decreaseQuantity(item.id, item.size)}
+				>
 					<MinusIcon size="15" />
 				</button>
-				<span>{item.quantity}</span>
-				<button on:click={() => increaseQuantity(item.id, item.size)}>
+				<span class="mx-[10px] text-[18px] font-normal">{item.quantity}</span>
+				<button
+					class="border-0 bg-transparent text-[#333] hover:text-[#aabdcc] max-[550px]:p-5"
+					on:click={() => increaseQuantity(item.id, item.size)}
+				>
 					<PlusIcon size="15" />
 				</button>
-				<button class="trash-button" on:click={() => removeFromCart(item.id, item.size)}>
+				<button
+					class="border-0 bg-transparent text-[#333] hover:text-[#ce4444] max-[550px]:p-5"
+					on:click={() => removeFromCart(item.id, item.size)}
+				>
 					<TrashIcon size="15" />
 				</button>
 			</div>
@@ -35,123 +50,11 @@
 			<p>Quantity: {item.quantity}</p>
 		{/if}
 	</div>
-	<div class="total-price-container">
-		<p class="total-price">${specificItemTotalPrice}</p>
+	<div>
+		<p
+			class="total-price ml-[120px] m-0 text-[14px] text-[#333] max-[550px]:mt-[10px] max-[550px]:ml-[90px] max-[550px]:text-[12px]"
+		>
+			${specificItemTotalPrice}
+		</p>
 	</div>
 </div>
-
-<style>
-	/* product info section */
-	.product-info {
-		display: flex;
-		align-items: flex-start;
-	}
-	.product-info .item-name {
-		font-weight: 500;
-		font-size: 17px;
-	}
-
-	.product-info img {
-		width: 80px;
-		height: 80px;
-		object-fit: cover;
-		border-radius: 8px;
-		margin-right: 12px;
-	}
-
-	.product-info p {
-		margin: 0;
-		font-size: 14px;
-		color: #333;
-	}
-	.product-info .total-price {
-		margin-left: 120px;
-		font-style: normal;
-	}
-	.details {
-		display: flex;
-		flex-direction: column;
-	}
-
-	/* quantity controls + delete button */
-	.quantity-and-delete {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-top: 10px;
-		max-width: 200px;
-		width: 100%;
-	}
-
-	.quantity-and-delete span {
-		font-size: 18px;
-		margin: 0 10px;
-		font-weight: 400;
-	}
-
-	button {
-		background-color: transparent;
-		border: none;
-		cursor: pointer;
-		color: #333;
-	}
-
-	button:hover {
-		color: #aabdcc;
-	}
-
-	.trash-button:hover {
-		color: rgb(206, 68, 68);
-	}
-
-	/* this needs work */
-	/* phones -- WIP */
-	@media (max-width: 550px) {
-		.product-info {
-			max-width: 49px;
-		}
-		.details {
-			width: 100%;
-		}
-		.product-info .item-name {
-			font-weight: 500;
-			font-size: 16px;
-		}
-		.product-info p {
-			margin: 0;
-			font-size: 12px;
-			color: #333;
-		}
-
-		.product-info img {
-			width: 50px;
-			height: 50px;
-			margin-bottom: 10px;
-		}
-
-		.product-info .total-price {
-			margin-top: 10px;
-		}
-
-		/* quantity controls + delete button */
-		.quantity-and-delete {
-			display: flex;
-			align-items: center;
-			justify-content: flex-start;
-			margin-top: 10px;
-		}
-
-		.quantity-and-delete button {
-			padding: 20px;
-		}
-
-		.product-info .total-price {
-			margin-left: 90px;
-			font-style: normal;
-		}
-		.details {
-			display: flex;
-			flex-direction: column;
-		}
-	}
-</style>

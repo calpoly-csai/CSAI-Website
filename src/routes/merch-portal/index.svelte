@@ -54,9 +54,12 @@
 		/>
 	{/if}
 </div> -->
-<div class="top">
-	<div class="cart">
-		<button class="cart-button" on:click={toggleDrawer}>
+<div class="mt-[100px]">
+	<div class="mr-[90px] flex justify-end max-[1024px]:mr-[30px] max-[896px]:mr-3">
+		<button
+			class="mt-10 rounded-full bg-transparent text-[#333] hover:rounded-full hover:bg-[rgba(203,211,211,0.3)] hover:text-[rgb(28,41,144)]"
+			on:click={toggleDrawer}
+		>
 			<ShoppingCartIcon />
 		</button>
 	</div>
@@ -64,45 +67,3 @@
 </div>
 
 <ProductDisplayGrid {products} />
-
-<style lang="scss" global>
-	@import '../../scss/global.scss';
-	@import '../../scss/utils.scss';
-
-	.top {
-		margin-top: 100px;
-	}
-	/* toggle drawer button */
-	.cart {
-		display: flex;
-		justify-content: right;
-		margin-right: 90px;
-	}
-
-	.cart-button {
-		margin-top: 40px;
-		background-color: transparent;
-		border-radius: 100px;
-		color: #333;
-	}
-
-	.cart-button:hover {
-		color: rgb(28, 41, 144);
-		background-color: rgb(203, 211, 211, 0.3);
-		border-radius: 50%;
-	}
-
-	/* tablets */
-	@media (max-width: 1024px) {
-		.cart {
-			margin-right: 30px;
-		}
-	}
-
-	/* phones */
-	@media (max-width: 896px) {
-		.cart {
-			margin-right: 12px;
-		}
-	}
-</style>

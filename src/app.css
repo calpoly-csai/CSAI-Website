@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--color-primary: #2447a1;
+		--color-primary-variant: #2992e5;
+		--color-secondary: #f2c75c;
+		--color-secondary-variant: #3a913f;
+		--color-background-mid: #d6e3f2;
+		--color-background-light: #fff;
+		--color-background-dark: #151a47;
+		--color-text-light: #fff;
+		--color-text-dark: #323232;
+	}
+
+	* {
+		@apply box-border;
+	}
+
+	html,
+	body {
+		@apply m-0 text-text-dark;
+		font-family: 'IBM Plex Sans', sans-serif;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply m-0 mb-[18px] font-extrabold;
+	}
+
+	h1 {
+		font-size: 80px;
+	}
+
+	h2 {
+		font-size: 50px;
+	}
+
+	h3 {
+		font-size: 30px;
+	}
+
+	h4 {
+		font-size: 20px;
+	}
+
+	h5 {
+		font-size: 0.83em;
+	}
+
+	h6 {
+		font-size: 0.67em;
+	}
+
+	@media screen and (max-width: 735px) {
+		h1 {
+			font-size: 50px;
+		}
+
+		h2 {
+			font-size: 40px;
+		}
+	}
+
+	button,
+	input[type='submit'] {
+		@apply scale-100 transition-transform duration-[400ms] rounded-[11px] border-0 bg-primary-variant px-[30px] py-3 text-[17px] font-bold text-white cursor-pointer appearance-none;
+	}
+
+	button.wrapper {
+		@apply m-0 rounded-none bg-transparent p-0;
+	}
+
+	button:active,
+	input[type='submit']:active {
+		@apply scale-[.95];
+	}
+
+	button:active:disabled,
+	input[type='submit']:active:disabled {
+		@apply scale-100;
+	}
+
+	button:disabled,
+	input[type='submit']:disabled {
+		@apply bg-gray-500;
+	}
+
+	input,
+	textarea {
+		@apply block rounded-xl border border-[#cdcdcd] bg-[#ededed] p-[10px] text-[15px] text-text-dark;
+		font-family: 'IBM Plex Sans', sans-serif;
+	}
+
+	p,
+	span {
+		@apply leading-6;
+	}
+}

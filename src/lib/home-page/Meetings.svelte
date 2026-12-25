@@ -62,13 +62,13 @@
 </script>
 
 <section
-	class="Meetings"
+	class="relative min-h-screen w-full grid grid-cols-2 grid-rows-[1fr] items-center justify-center bg-background-light px-[50px] py-[100px] overflow-x-hidden max-[735px]:grid-cols-1 max-[735px]:grid-rows-[1fr_1fr] max-[735px]:px-[25px] max-[735px]:py-[75px] [@media(min-height:1400px)]:[min-height:auto]"
 	use:scrollTrackable={(progress) => p.set(mapRange(progress, [0.1, 0.7], [0, 1], true))}
 >
-	<div class="meeting-info">
-		<h2>Meetings</h2>
-		<p class="meeting-time">Sundays 1:00 PM - 3:00 PM PST</p>
-		<p class="meeting-description">
+	<div class="w-[340px] justify-self-center">
+		<h2 class="max-[735px]:text-left">Meetings</h2>
+		<p class="font-bold">Sundays 1:00 PM - 3:00 PM PST</p>
+		<p>
 			Meetings are often held in Engineering IV 192-106 on the Cal Poly Campus. During these
 			sessions, project teams intermingle to learn new technologies and touch base on large
 			architectural decisions.
@@ -76,75 +76,19 @@
 		<a
 			href="https://calendar.google.com/calendar/embed?src=csaicalpoly%40gmail.com&ctz=America%2FLos_Angeles"
 			target="_blank"
-			class="wrapper"
+			class="block w-[175px] font-[inherit] no-underline text-inherit m-0 p-0 rounded-none bg-transparent font-bold"
 		>
-			<button class="calendar-button"> See Calendar</button>
+			<button class="mt-[10px]"> See Calendar</button>
 		</a>
 	</div>
-	<div class="visualization">
-		<img src="/images/logo.svg" alt="CSAI logo" />
-		<canvas bind:this={canvas} width="1000" height="1000" />
+	<div
+		class="relative h-[50vmin] w-[50vmin] max-[735px]:h-[80vmin] max-[735px]:w-[80vmin] max-[735px]:self-start max-[735px]:justify-self-center"
+	>
+		<img
+			class="absolute left-1/2 top-[55%] w-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10"
+			src="/images/logo.svg"
+			alt="CSAI logo"
+		/>
+		<canvas class="h-full w-full" bind:this={canvas} width="1000" height="1000" />
 	</div>
 </section>
-
-<style lang="scss">
-	@import '../../scss/utils.scss';
-	.Meetings {
-		background-color: var(--color-background-light);
-		display: grid;
-		grid-template-rows: 1fr;
-		grid-template-columns: 1fr 1fr;
-		justify-content: center;
-		align-items: center;
-		min-height: auto;
-
-		@include viewport(small) {
-			grid-template-columns: 1fr;
-			grid-template-rows: 1fr 1fr;
-		}
-
-		.meeting-info {
-			align-self: center;
-			justify-self: center;
-			width: 340px;
-		}
-
-		.meeting-time {
-			font-weight: bold;
-		}
-
-		.visualization {
-			position: relative;
-			width: 50vmin;
-			height: 50vmin;
-
-			@include viewport(small) {
-				align-self: flex-start;
-				justify-self: center;
-				width: 80vmin;
-				height: 80vmin;
-			}
-
-			img {
-				width: 50%;
-				position: absolute;
-				top: 55%;
-				left: 50%;
-				transform: translate(-50%, -50%);
-				opacity: 0.1;
-			}
-			canvas {
-				width: 100%;
-				height: 100%;
-			}
-		}
-	}
-
-	a.wrapper {
-		width: 175px;
-	}
-
-	.calendar-button {
-		margin-top: 10px;
-	}
-</style>

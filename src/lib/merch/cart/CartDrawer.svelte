@@ -20,19 +20,24 @@
 	$: totalPrice = items.reduce((acc, item) => acc + item.price * item.quantity, 0).toFixed(2);
 </script>
 
-<div class="drawer" class:open={$isDrawerOpen}>
-	<div class="top-section">
+<div
+	class="fixed right-0 top-0 z-[100] flex h-full w-[500px] translate-x-full flex-col bg-[#f0f2f5] p-5 shadow-[-4px_0_8px_rgba(0,0,0,0.2)] transition-transform duration-300 ease-in-out max-[520px]:w-4/5"
+	class:translate-x-0={$isDrawerOpen}
+>
+	<div>
 		<h3>YOUR CART</h3>
-		<div class="titles">
-			<h5>PRODUCT</h5>
-			<h5>TOTAL</h5>
+		<div class="flex flex-row justify-between">
+			<h5 class="font-light">PRODUCT</h5>
+			<h5 class="font-light">TOTAL</h5>
 		</div>
-		<div class="divider" />
+		<div class="mb-5 mt-0 h-px w-full bg-[#ccc] p-0" />
 	</div>
-	<div class="cart-items">
+	<div
+		class="flex-grow overflow-y-auto pr-[10px] max-[520px]:mx-auto max-[520px]:w-[290px] max-[520px]:max-w-full max-[520px]:box-border max-[520px]:p-[10px]"
+	>
 		{#if items.length > 0}
 			{#each items as item (item.id + '-' + item.size)}
-				<div class="item">
+				<div class="mb-[30px]">
 					<CartItem {item} {increaseQuantity} {decreaseQuantity} {removeFromCart} />
 				</div>
 			{/each}
@@ -41,135 +46,26 @@
 		{/if}
 	</div>
 
-	<div class="bottom">
-		<div class="divider" />
-		<div class="total">
-			<p>TOTAL</p>
-			<p>{totalPrice}USD</p>
+	<div class="relative bottom-0">
+		<div class="my-5 h-px w-full bg-[#ccc]" />
+		<div class="mx-5 flex items-center justify-between">
+			<p class="font-light">TOTAL</p>
+			<p class="font-light">{totalPrice}USD</p>
 		</div>
-		<div class="checkout">
-			<button class="checkout-button" on:click={goToCart}> Checkout </button>
+		<div>
+			<button
+				class="ml-0 mt-0 w-[470px] rounded-[30px] bg-[#282e57] text-center hover:text-[#aabdcc] max-[520px]:ml-5 max-[520px]:w-4/5"
+				on:click={goToCart}
+			>
+				Checkout
+			</button>
 		</div>
 	</div>
 </div>
 
 {#if $isDrawerOpen}
-	<div class="drawer-overlay open" on:click={toggleDrawer} />
+	<div
+		class="fixed left-0 top-0 z-[99] h-screen w-screen bg-[rgba(0,0,0,0.4)]"
+		on:click={toggleDrawer}
+	/>
 {/if}
-
-<style>
-	/* top section */
-	.titles {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-	}
-	.top-section .divider {
-		margin-top: 0px;
-		padding-top: 0px;
-	}
-	h5 {
-		font-weight: 300;
-	}
-
-	/* drawer */
-	.drawer {
-		position: fixed;
-		top: 0;
-		right: 0;
-		width: 500px;
-		height: 100%;
-		background-color: rgb(240, 242, 245);
-		box-shadow: -4px 0 8px rgba(0, 0, 0, 0.2);
-		display: flex;
-		padding: 20px;
-		flex-direction: column;
-		z-index: 100;
-		transform: translateX(100%);
-		transition: transform 0.3s ease-in-out;
-	}
-
-	.drawer.open {
-		transform: translateX(0);
-	}
-
-	button:hover {
-		color: #aabdcc;
-	}
-
-	/* items */
-	.cart-items {
-		flex-grow: 1;
-		overflow-y: auto;
-		padding-right: 10px;
-	}
-	.item {
-		margin-bottom: 30px;
-	}
-
-	/*bottom section */
-	.divider {
-		width: 100%;
-		height: 1px;
-		background-color: #ccc;
-		margin: 20px 0;
-		bottom: 0;
-	}
-	.bottom {
-		position: relative;
-		bottom: 0;
-	}
-
-	.total {
-		display: flex;
-		justify-content: space-between;
-		margin: 0px 20px;
-		align-items: center;
-	}
-
-	.total p {
-		font-weight: 300;
-	}
-
-	.checkout-button {
-		text-align: center;
-		width: 470px;
-		border-radius: 30px;
-		background-color: rgb(40, 46, 87);
-	}
-
-	/* dims overlay when drawer is open */
-	.drawer-overlay {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100vw;
-		height: 100vh;
-		background-color: rgba(0, 0, 0, 0.4);
-		z-index: 99;
-		display: none;
-	}
-
-	.drawer-overlay.open {
-		display: block;
-	}
-
-	/* phones */
-	@media (max-width: 520px) {
-		.drawer {
-			width: 80%;
-		}
-		.checkout-button {
-			width: 80%;
-			margin-left: 20px;
-		}
-
-		.cart-items {
-			width: 290px;
-			max-width: 100%;
-			padding: 10px;
-			margin: 0 auto;
-			box-sizing: border-box;
-		}
-	}
-</style>
